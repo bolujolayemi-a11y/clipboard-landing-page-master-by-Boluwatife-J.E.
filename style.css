@@ -1,0 +1,299 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+@import url('https://fonts.google.com/specimen/Bai+Jamjuree');
+
+:root {
+    /* Define colors from the design */
+    --Strong-Cyan: hsl(171, 66%, 44%); 
+    --Light-Blue: hsl(233, 100%, 69%);
+    --Dark-Grayish-Blue: hsl(210, 10%, 33%);
+    --Grayish-Blue: hsl(201, 11%, 66%);
+}
+
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-weight: 400;
+    color: var(--Dark-Grayish-Blue);
+    text-align: center;
+}
+
+h1, h2, h3 {
+    color: var(--Dark-Grayish-Blue);
+    font-weight: 600;
+}
+
+p {
+    color: var(--Grayish-Blue);
+    line-height: 1.6;
+}
+
+/* --- Reusable Components --- */
+
+/* Section Margins */
+.section {
+    padding: 100px 0;
+    max-width: 1100px; /* Limits the overall width of content */
+    margin: 0 auto;
+}
+
+/* Section Description Paragraph */
+.section-description {
+    max-width: 650px;
+    margin: 20px auto 70px auto;
+}
+
+/* Buttons and Button Group */
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+.btn-ios {
+    background-color: var(--Strong-Cyan);
+}
+
+.btn-mac {
+    background-color: var(--Light-Blue);
+}
+
+/* --- Header Section (Hero) --- */
+.hero-section {
+    padding-top: 150px;
+    padding-bottom: 50px;
+    background-image: url('./images/bg-header-desktop.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.main-logo {
+    margin-bottom: 50px;
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+}
+
+.hero-section p {
+    max-width: 700px;
+    margin: 20px auto 0 auto;
+}
+
+/* --- Section 1: Desktop Image and Feature List --- */
+
+.content-flex-container {
+    display: flex;
+    text-align: left;
+    gap: 100px;
+    align-items: center;
+    padding-top: 50px;
+}
+
+.image-area {
+    flex: 1;
+    /* Move the image slightly left to align with the design */
+    transform: translateX(-50px); 
+}
+
+.device-mockup {
+    max-width: 100%;
+    height: auto;
+}
+
+.features-list {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.feature-item {
+    margin-bottom: 40px;
+}
+
+.feature-item h3 {
+    margin-bottom: 10px;
+}
+
+/* --- Section 2: Mobile/Tablet Image --- */
+.access-section h2 {
+    margin-top: 50px;
+}
+
+.large-mockup {
+    margin-top: 80px;
+}
+
+/* --- Section 3: Workflow Features (Icon Grid) --- */
+
+.workflow-grid {
+    display: flex;
+    gap: 30px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.workflow-item {
+    flex: 1;
+    padding: 0 20px;
+}
+
+.workflow-item img {
+    margin-bottom: 30px;
+}
+
+.workflow-item h3 {
+    margin-bottom: 10px;
+}
+
+/* --- Section 4: Partner Logos --- */
+
+.partners-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 100px 50px;
+}
+
+.partners-section img {
+    max-width: 120px;
+    height: auto;
+}
+
+
+/* --- Footer Navigation --- */
+.main-footer {
+    background-color: #f6f6f6;
+    padding: 40px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+.footer-logo {
+    width: 50px; /* Smaller logo in the footer */
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for links */
+    gap: 20px 40px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--Dark-Grayish-Blue);
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--Strong-Cyan);
+}
+
+.social-icons a {
+    color: var(--Dark-Grayish-Blue);
+    font-size: 20px;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--Strong-Cyan);
+}
+
+/* --- Media Queries for Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    
+    .hero-section {
+        background-image: url('./images/bg-header-mobile.png'); /* Use mobile background image */
+        padding-top: 100px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .button-group {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    /* Stack image and features vertically */
+    .content-flex-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 50px;
+    }
+    
+    .image-area {
+        transform: none; /* Remove desktop offset */
+        order: 1; /* Move image above features */
+    }
+    
+    .features-list {
+        padding-right: 0;
+        order: 2;
+    }
+    
+    .workflow-grid {
+        flex-direction: column; /* Stack workflow items */
+    }
+    
+    .workflow-item {
+        padding: 0;
+        margin-bottom: 40px;
+    }
+
+    /* Stack partner logos vertically */
+    .partners-section {
+        flex-direction: column;
+        gap: 50px;
+        padding: 80px 0;
+    }
+
+    /* Footer changes */
+    .main-footer {
+        flex-direction: column; /* Stack footer elements */
+        padding: 40px 20px;
+        gap: 30px;
+    }
+    
+    .footer-links {
+        grid-template-columns: 1fr; /* Single column for links */
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .social-icons {
+        margin-top: 10px;
+    }
+}
